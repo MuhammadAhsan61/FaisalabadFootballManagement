@@ -1,8 +1,13 @@
 import React from 'react'
+import AuthContect from './AuthContext'
 
-const AppProvider = () => {
+const AppProvider = ({children}) => {
   return (
-    <div>AppProvider</div>
+    <div>
+      <AuthContect>
+        {children}
+      </AuthContect>
+    </div>
   )
 }
 

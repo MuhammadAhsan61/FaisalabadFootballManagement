@@ -12,7 +12,7 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "News", path: "/news" },
-    { name: "Teams", path: "/teams" },
+    { name: "Clubs", path: "/clubs" },
     { name: "Matches", path: "/matches" },
     { name: "Gallery", path: "/gallery" },
     { name: "About", path: "/about" },
