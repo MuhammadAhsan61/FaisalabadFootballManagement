@@ -29,21 +29,28 @@ const results = [
 ]
 
 const LatestResults = () => (
-  <section className="bg-[#0B1220] px-5 py-16 text-white sm:py-20">
+  <section className="bg-[#0B1220] px-5 py-12 text-white sm:py-20">
     <div className="mx-auto max-w-7xl">
       <div className="mb-9">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-green-400">
           Final Whistle
         </p>
-        <h2 className="text-3xl font-bold sm:text-4xl">Latest Results</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-          Catch up on the scores from recently completed fixtures.
+        <h2 className="text-2xl font-bold sm:text-4xl">Latest Results</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-300 sm:text-base">
+          Recently completed fixtures.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {results.map((result) => (
-          <article key={`${result.home.name}-${result.away.name}-${result.date}`} className="bg-white p-5 text-[#0B1220] sm:p-6">
+      <div
+        aria-label="Latest match results"
+        className="-mx-5 snap-x snap-mandatory overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="flex w-max gap-4 sm:contents">
+          {results.map((result) => (
+          <article
+            key={`${result.home.name}-${result.away.name}-${result.date}`}
+            className="w-[82vw] max-w-[380px] snap-start bg-white p-5 text-[#0B1220] sm:w-auto sm:max-w-none sm:p-6"
+          >
             <div className="mb-5 flex items-center justify-between gap-3">
               <p className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                 <Trophy aria-hidden="true" className="text-green-700" size={15} />
@@ -81,7 +88,8 @@ const LatestResults = () => (
               {result.date}
             </p>
           </article>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>

@@ -32,15 +32,15 @@ const images = [
 ]
 
 const GalleryPreview = () => (
-  <section className="bg-white px-5 py-16 sm:py-20">
+  <section className="bg-white px-5 py-12 sm:py-20">
     <div className="mx-auto max-w-7xl">
       <div className="mb-9">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-green-600">
           Through the Lens
         </p>
-        <h2 className="text-3xl font-bold text-[#0B1220] sm:text-4xl">Football in Focus</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-600">
-          A glimpse of the energy, teamwork, and community around the game.
+        <h2 className="text-2xl font-bold text-[#0B1220] sm:text-4xl">Football in Focus</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+          Energy and teamwork from around Punjab.
         </p>
       </div>
 

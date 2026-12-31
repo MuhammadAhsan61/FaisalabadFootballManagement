@@ -3,8 +3,8 @@ import { ArrowRight, Trophy, Users, ShieldCheck } from 'lucide-react'
 
 const ClubIntroduction = () => {
   return (
-    <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2">
+    <section className="bg-white py-12 sm:py-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:grid-cols-2">
 
         {/* Left Content */}
         <div>
@@ -12,23 +12,16 @@ const ClubIntroduction = () => {
             About Our Association
           </p>
 
-          <h2 className="text-3xl font-bold leading-tight text-[#0B1220] sm:text-4xl">
+          <h2 className="text-2xl font-bold leading-tight text-[#0B1220] sm:text-4xl">
             Bringing Punjab Football Clubs Together
           </h2>
 
-          <p className="mt-5 leading-7 text-slate-600">
-            Punjab Football Clubs Association is dedicated to connecting
-            football clubs across Punjab, promoting the sport, and creating
-            opportunities for players, teams, and communities.
-          </p>
-
-          <p className="mt-4 leading-7 text-slate-600">
-            Our goal is to build a stronger football community through
-            collaboration, development, and a shared passion for the game.
+          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+            Connecting Punjab clubs and creating opportunities for players and communities.
           </p>
 
           <Link
-            to="/teams"
+            to="/clubs"
             className="mt-7 inline-flex items-center gap-2 rounded-md bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-700"
           >
             Explore Clubs

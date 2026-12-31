@@ -11,16 +11,16 @@ const clubs = [
 ]
 
 const FeaturedTeams = () => (
-  <section className="bg-white px-5 py-16 sm:py-20">
+  <section className="bg-white px-5 py-12 sm:py-20">
     <div className="mx-auto max-w-7xl">
       <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-green-600">
             Our Clubs
           </p>
-          <h2 className="text-3xl font-bold text-[#0B1220] sm:text-4xl">Featured Teams</h2>
-          <p className="mt-3 max-w-2xl leading-7 text-slate-600">
-            Meet a few of the clubs bringing football to communities across Punjab.
+          <h2 className="text-2xl font-bold text-[#0B1220] sm:text-4xl">Featured Teams</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+            Clubs representing communities across Punjab.
           </p>
         </div>
         <button
@@ -31,11 +31,15 @@ const FeaturedTeams = () => (
         </button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {clubs.map((club) => (
+      <div
+        aria-label="Featured club cards"
+        className="-mx-5 snap-x snap-mandatory overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="flex w-max gap-4 sm:contents">
+          {clubs.map((club) => (
           <article
             key={club.name}
-            className="flex flex-col border border-slate-200 bg-white p-5 transition-colors hover:border-green-500"
+            className="flex w-[82vw] max-w-[320px] snap-start flex-col border border-slate-200 bg-white p-5 transition-colors hover:border-green-500 sm:w-auto sm:max-w-none"
           >
             <div className="flex items-center gap-4">
               <ClubMark
@@ -64,7 +68,8 @@ const FeaturedTeams = () => (
               </button>
             </div>
           </article>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>

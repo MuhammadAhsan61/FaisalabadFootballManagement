@@ -32,21 +32,28 @@ const players = [
 ]
 
 const FeaturedPlayers = () => (
-  <section className="bg-[#F8FAFC] px-5 py-16 sm:py-20">
+  <section className="bg-[#F8FAFC] px-5 py-12 sm:py-20">
     <div className="mx-auto max-w-7xl">
       <div className="mb-9 max-w-2xl">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-green-600">
           Players to Watch
         </p>
-        <h2 className="text-3xl font-bold text-[#0B1220] sm:text-4xl">Featured Players</h2>
-        <p className="mt-3 leading-7 text-slate-600">
-          Get to know some of the players bringing skill and spirit to the pitch.
+        <h2 className="text-2xl font-bold text-[#0B1220] sm:text-4xl">Featured Players</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+          Players bringing skill and spirit to the pitch.
         </p>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {players.map((player) => (
-          <article key={player.name} className="group overflow-hidden border border-slate-200 bg-white">
+      <div
+        aria-label="Featured player cards"
+        className="-mx-5 snap-x snap-mandatory overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="flex w-max gap-4 sm:contents">
+          {players.map((player) => (
+          <article
+            key={player.name}
+            className="group w-[76vw] max-w-[280px] snap-start overflow-hidden border border-slate-200 bg-white sm:w-auto sm:max-w-none"
+          >
             <div className="relative aspect-[4/5] overflow-hidden bg-slate-200">
               <img
                 src={player.image}
@@ -73,7 +80,8 @@ const FeaturedPlayers = () => (
               </button>
             </div>
           </article>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>

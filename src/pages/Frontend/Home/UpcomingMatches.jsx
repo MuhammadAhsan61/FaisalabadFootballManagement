@@ -37,15 +37,15 @@ const matches = [
 ]
 
 const UpcomingMatches = () => (
-  <section className="bg-white px-5 py-16 sm:py-20">
+  <section className="bg-white px-5 py-12 sm:py-20">
     <div className="mx-auto max-w-7xl">
       <div className="mb-9">
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-green-600">
           On the Calendar
         </p>
-        <h2 className="text-3xl font-bold text-[#0B1220] sm:text-4xl">Upcoming Matches</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-600">
-          Mark your calendar for the next fixtures across the association.
+        <h2 className="text-2xl font-bold text-[#0B1220] sm:text-4xl">Upcoming Matches</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+          Upcoming fixtures across the association.
         </p>
       </div>
 

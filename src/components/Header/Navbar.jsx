@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, Trophy } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import logo from "@/assets/logo.png";
 
@@ -21,7 +21,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#0B1220] border-b border-white/10">
+    <nav className="border-b border-white/10 bg-[#0B1220]">
 
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
 

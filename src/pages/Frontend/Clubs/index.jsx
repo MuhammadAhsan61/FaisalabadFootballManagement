@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import SectionPage from '../SectionPage'
 import { MapPin, CalendarDays, ArrowRight } from 'lucide-react'
 
 const clubs = [
@@ -57,27 +56,21 @@ const Clubs = () => {
   const navigate = useNavigate()
   return (
     <>
-      <SectionPage
-        title="Football Clubs"
-        description="Explore football clubs across Punjab and discover the teams contributing to the growth of the game."
-      />
-
-      <section className="bg-slate-50 px-5 py-16">
+      <section className="bg-slate-50 px-5 py-10 sm:py-14">
         <div className="mx-auto max-w-7xl">
 
           {/* Heading */}
           <div className="mb-10">
-            <p className="text-sm font-semibold uppercase tracking-widest text-green-600">
+            <p className="text-xs font-semibold uppercase tracking-widest text-green-600">
               Club Directory
             </p>
 
-            <h2 className="mt-2 text-3xl font-bold text-[#0B1220]">
-              Explore Our Clubs
-            </h2>
+            <h1 className="mt-2 text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
+              Football Clubs
+            </h1>
 
-            <p className="mt-3 max-w-2xl text-slate-600">
-              Discover football clubs, their locations, and their contribution
-              to the football community across Punjab.
+            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+              Explore clubs and the communities growing football across Punjab.
             </p>
           </div>
 

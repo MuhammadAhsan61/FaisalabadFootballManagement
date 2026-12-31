@@ -1,6 +1,6 @@
 import React from 'react'
-import { ArrowUpRight, Shirt } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { ArrowLeft, ArrowUpRight, Shirt } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 
 const clubName = 'Faisalabad United FC'
 
@@ -64,15 +64,23 @@ const players = [
 const ClubPlayers = () => {
   const navigation = useNavigate()
   return (
-    <section className="bg-white py-30">
+    <section className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5">
 
         {/* Section Header */}
         <div className="mb-12 flex flex-col justify-between gap-5 border-b border-slate-200 pb-8 sm:flex-row sm:items-end">
 
           <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-green-600">
-              The Squad / 2026
+            <Link
+              to="/clubs"
+              className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-green-700"
+            >
+              <ArrowLeft aria-hidden="true" size={17} />
+              Back to clubs
+            </Link>
+
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-green-600">
+              {clubName} · Squad 2026
             </p>
 
             <h2 className="text-4xl font-extrabold uppercase tracking-tight text-[#0B1220] sm:text-5xl">

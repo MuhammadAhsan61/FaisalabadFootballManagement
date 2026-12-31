@@ -1,6 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Trophy, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 
 const imgUrl =
   "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2000";
@@ -9,102 +8,50 @@ const Hero = () => {
   return (
     <section
       style={{ backgroundImage: `url(${imgUrl})` }}
-      className="relative w-full min-h-screen bg-cover bg-center bg-no-repeat flex items-center"
+      className="relative flex min-h-[520px] w-full items-center bg-cover bg-center bg-no-repeat sm:min-h-[calc(100vh-80px)]"
     >
 
       {/* Dark Background Overlay */}
       <div className="absolute inset-0 bg-[#07111f]/80"></div>
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#07111f] via-[#07111f]/70 to-transparent"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-[#07111f]/40 via-[#07111f]/60 to-[#07111f]/90"></div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-8 py-32">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
 
-        <div className="max-w-3xl">
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
 
-
-          {/* Main Heading */}
-          <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-white leading-tight">
-
-            UNITED BY
-            <span className="block text-green-400">
-              FOOTBALL.
-            </span>
-
-            DRIVEN BY
-            <span className="block">
-              PASSION.
-            </span>
-
-          </h1>
-
-
-          {/* Description */}
-          <p className="text-gray-300 text-base sm:text-lg leading-8 mt-7 max-w-2xl">
-
-            Discover football clubs across Punjab, follow the latest matches,
-            explore teams, and become part of a growing football community.
-
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-green-400 sm:text-sm">
+            Punjab Football Clubs Association
           </p>
 
+          <h1 className="text-3xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
+            United by <span className="text-green-400">Football.</span>
+            <span className="block">Driven by Passion.</span>
+          </h1>
 
-          {/* Buttons */}
-          <div className="flex flex-wrap items-center gap-4 mt-9">
+          <p className="mt-4 max-w-xl text-sm leading-6 text-gray-300 sm:text-base">
+            Clubs, matches, and football stories across Punjab.
+          </p>
+
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
 
             <Link
-              to="/teams"
-              className="flex items-center gap-3 bg-green-500 hover:bg-green-600 text-[#07111f] px-7 py-4 rounded-md font-bold transition duration-300"
+              to="/clubs"
+              className="flex w-full items-center justify-center gap-3 rounded-md bg-green-500 px-6 py-3.5 text-sm font-bold text-[#07111f] transition duration-300 hover:bg-green-600 sm:w-auto"
             >
               Explore Clubs
-
               <ArrowRight size={19} />
-
             </Link>
-
 
             <Link
               to="/matches"
-              className="flex items-center gap-3 border border-white/40 hover:bg-white hover:text-[#07111f] text-white px-7 py-4 rounded-md font-semibold transition duration-300"
+              className="flex w-full items-center justify-center gap-3 rounded-md border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:bg-white hover:text-[#07111f] sm:w-auto"
             >
-
               <Play size={18} />
-
               View Matches
-
             </Link>
-
-          </div>
-
-
-          {/* Bottom Information */}
-          <div className="flex flex-wrap items-center gap-8 mt-16 pt-8 border-t border-white/20">
-
-            <div>
-              <h3 className="text-2xl font-bold text-white">
-                FOOTBALL
-              </h3>
-
-              <p className="text-gray-400 text-xs mt-1 tracking-wider">
-                ONE COMMUNITY
-              </p>
-            </div>
-
-
-            <div className="h-10 w-px bg-white/20"></div>
-
-
-            <div>
-              <h3 className="text-2xl font-bold text-white">
-                PUNJAB
-              </h3>
-
-              <p className="text-gray-400 text-xs mt-1 tracking-wider">
-                ONE PASSION
-              </p>
-            </div>
-
-
           </div>
 
         </div>

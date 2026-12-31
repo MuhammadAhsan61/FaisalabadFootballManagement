@@ -5,7 +5,7 @@ const articles = [
     category: 'Community',
     date: 'December 18, 2026',
     title: 'Local clubs bring a new generation of players to the pitch',
-    summary: 'A look at the coaches, volunteers, and young players helping their local football communities grow.',
+    summary: 'Coaches and young players grow local football communities.',
     image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1000&q=85',
     alt: 'Football match in progress on a green pitch',
   },
@@ -13,7 +13,7 @@ const articles = [
     category: 'Competition',
     date: 'December 12, 2026',
     title: 'Weekend fixtures set for an exciting round of football',
-    summary: 'Clubs prepare for a busy weekend as teams meet across the province.',
+    summary: 'Clubs prepare for a busy weekend of football.',
     image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=85',
     alt: 'Football players competing for possession',
   },
@@ -21,23 +21,23 @@ const articles = [
     category: 'Development',
     date: 'December 5, 2026',
     title: 'Building stronger foundations for grassroots football',
-    summary: 'Community football starts with access, teamwork, and opportunities for players to develop.',
+    summary: 'Access, teamwork, and opportunity build grassroots football.',
     image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=85',
     alt: 'Football stadium and pitch',
   },
 ]
 
 const LatestNews = () => (
-  <section className="bg-[#F8FAFC] px-5 py-16 sm:py-20">
+  <section className="bg-[#F8FAFC] px-5 py-12 sm:py-20">
     <div className="mx-auto max-w-7xl">
       <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-green-600">
             From the Association
           </p>
-          <h2 className="text-3xl font-bold text-[#0B1220] sm:text-4xl">Latest News</h2>
-          <p className="mt-3 max-w-2xl leading-7 text-slate-600">
-            Stories, updates, and moments from the football community.
+          <h2 className="text-2xl font-bold text-[#0B1220] sm:text-4xl">Latest News</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+            Updates and stories from the community.
           </p>
         </div>
         <button
