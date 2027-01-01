@@ -2,7 +2,7 @@ import { ShieldCheck, Target, Users } from 'lucide-react'
 
 const values = [
   { icon: Users, title: 'Community', text: 'Connecting clubs, players and supporters across Punjab.' },
-  { icon: Target, title: 'Development', text: 'Creating pathways for players, coaches and grassroots teams.' },
+  { icon: Target, title: 'Development', text: 'Creating pathways for players, coaches and grassroots clubs.' },
   { icon: ShieldCheck, title: 'Integrity', text: 'Promoting fair play, inclusion and responsible governance.' },
 ]
 

@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import axios from 'axios'
 import {
   ArrowLeft,
   Check,
@@ -15,8 +16,10 @@ import {
 } from 'lucide-react'
 import logo from '@/assets/logo.png'
 
-const initialForm = {
-  teamName: '',
+const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
+
+const initialState = {
+  clubName: '',
   abbreviation: '',
   category: '',
   city: '',
@@ -30,59 +33,90 @@ const initialForm = {
 }
 
 const Register = () => {
-  const [form, setForm] = useState(initialForm)
-  const [errors, setErrors] = useState({})
+  const [state, setState] = useState(initialState)
+  const [logoFile, setLogoFile] = useState(null)
   const [logoPreview, setLogoPreview] = useState('')
+  const [processing, setIsProcessing] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const logoInputRef = useRef(null)
+  const fieldClass = 'mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-green-600 focus:ring-4 focus:ring-green-500/10'
 
-  const updateField = (event) => {
+  useEffect(() => {
+    if (!logoPreview) return undefined
+    return () => URL.revokeObjectURL(logoPreview)
+  }, [logoPreview])
+
+  const handleChange = (event) => {
     const { name, value, type, checked } = event.target
-    setForm((current) => ({
+    setState((current) => ({
       ...current,
       [name]: type === 'checkbox' ? checked : value,
     }))
-    setErrors((current) => ({ ...current, [name]: '' }))
+    setSubmitError('')
   }
 
   const handleLogo = (event) => {
     const file = event.target.files?.[0]
     if (!file) return
-    setLogoPreview(URL.createObjectURL(file))
-  }
 
-  const validate = () => {
-    const nextErrors = {}
-    if (!form.teamName.trim()) nextErrors.teamName = 'Enter the team name'
-    if (!form.category) nextErrors.category = 'Select a category'
-    if (!form.city.trim()) nextErrors.city = 'Enter the team city'
-    if (!form.contactName.trim()) nextErrors.contactName = 'Enter the coach name'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      nextErrors.email = 'Enter a valid email address'
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setSubmitError('Choose a PNG, JPG, or WEBP image')
+      event.target.value = ''
+      return
     }
-    if (!form.phone.trim()) nextErrors.phone = 'Enter a contact number'
-    if (form.password.length < 8) nextErrors.password = 'Use at least 8 characters'
-    if (form.password !== form.confirmPassword) {
-      nextErrors.confirmPassword = 'Passwords do not match'
+    if (file.size > 2 * 1024 * 1024) {
+      setSubmitError('Logo must be 2 MB or smaller')
+      event.target.value = ''
+      return
     }
-    if (!form.terms) nextErrors.terms = 'Accept the terms to continue'
-    return nextErrors
+
+    setLogoFile(file)
+    setLogoPreview(URL.createObjectURL(file))
+    setSubmitError('')
   }
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    const nextErrors = validate()
-    if (Object.keys(nextErrors).length) {
-      setErrors(nextErrors)
-      return
-    }
-    setSubmitted(true)
-  }
 
-  const fieldClass = (name) =>
-    `mt-2 h-12 w-full rounded-lg border bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-green-600 focus:ring-4 focus:ring-green-500/10 ${
-      errors[name] ? 'border-red-400' : 'border-slate-200'
-    }`
+    const { clubName, category, city, contactName, email, phone, password, confirmPassword, terms } = state
+    if (!clubName.trim()) return setSubmitError('Enter the club name')
+    if (!category) return setSubmitError('Select a club category')
+    if (!city.trim()) return setSubmitError('Enter the club city')
+    if (!contactName.trim()) return setSubmitError('Enter the coach name')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return setSubmitError('Enter a valid email address')
+    }
+    if (!phone.trim()) return setSubmitError('Enter a contact number')
+    if (password.length < 8) return setSubmitError('Use at least 8 characters')
+    if (password !== confirmPassword) return setSubmitError('Passwords do not match')
+    if (!terms) return setSubmitError('Accept the terms to continue')
+
+    const formData = new FormData()
+    Object.entries({
+      clubName: state.clubName,
+      abbreviation: state.abbreviation,
+      category: state.category,
+      city: state.city,
+      foundedYear: state.foundedYear,
+      contactName: state.contactName,
+      email: state.email,
+      phone: state.phone,
+      password: state.password,
+      terms: String(state.terms),
+    }).forEach(([name, value]) => formData.append(name, value))
+    if (logoFile) formData.append('logo', logoFile)
+
+    setIsProcessing(true)
+    setSubmitError('')
+
+    axios.post(`${apiUrl}/auth/register-club`, formData)
+      .then(() => setSubmitted(true))
+      .catch((error) => {
+        setSubmitError(error.response?.data?.message || 'Unable to submit registration. Please try again.')
+      })
+      .finally(() => setIsProcessing(false))
+  }
 
   if (submitted) {
     return (
@@ -98,8 +132,8 @@ const Register = () => {
             Welcome to the association
           </h1>
           <p className="mt-4 leading-7 text-slate-600">
-            Your application for <strong>{form.teamName}</strong> has been submitted.
-            We will review the details and contact you at {form.email}.
+            Your application for <strong>{state.clubName}</strong> has been submitted.
+            We will review the details and contact you at {state.email} in 2 days.
           </p>
           <Link
             to="/"
@@ -139,7 +173,7 @@ const Register = () => {
               Join the league
             </p>
             <h1 className="mt-4 text-4xl font-black leading-[1.12] text-white xl:text-5xl">
-              Register your team.{' '}
+              Register your club.{' '}
               <span className="text-green-400">Build the future.</span>
             </h1>
             <p className="mt-6 max-w-sm text-base leading-7 text-slate-300">
@@ -191,13 +225,13 @@ const Register = () => {
           <form onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl py-8 lg:my-auto lg:py-4">
             <div className="mb-7">
               <p className="text-xs font-black uppercase tracking-[0.22em] text-green-700">
-                Team registration
+                Club registration
               </p>
               <h2 className="mt-2 text-3xl font-black text-[#0B1220]">
                 Create your club profile
               </h2>
               <p className="mt-2 text-sm text-slate-500">
-                Enter the details of your team and primary contact.
+                Enter the details of your club and coach.
               </p>
             </div>
 
@@ -206,10 +240,10 @@ const Register = () => {
                 type="button"
                 onClick={() => logoInputRef.current?.click()}
                 className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-slate-50 text-slate-400 transition hover:border-green-500 hover:text-green-700"
-                aria-label="Upload team logo"
+                aria-label="Upload club logo"
               >
                 {logoPreview ? (
-                  <img src={logoPreview} alt="Team logo preview" className="h-full w-full object-cover" />
+                  <img src={logoPreview} alt="Club logo preview" className="h-full w-full object-cover" />
                 ) : (
                   <ImagePlus size={24} />
                 )}
@@ -217,83 +251,81 @@ const Register = () => {
               <input
                 ref={logoInputRef}
                 type="file"
+                name="logo"
                 accept="image/png,image/jpeg,image/webp"
                 onChange={handleLogo}
                 className="hidden"
               />
               <div className="pr-3">
-                <p className="text-sm font-bold text-slate-800">Team logo</p>
+                <p className="text-sm font-bold text-slate-800">Club logo</p>
                 <p className="mt-1 text-xs text-slate-500">PNG, JPG or WEBP · 2 MB max</p>
               </div>
             </div>
 
             <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
               <label className="text-sm font-bold text-slate-700">
-                Team name <span className="text-red-500">*</span>
+                Club name <span className="text-red-500">*</span>
                 <div className="relative">
                   <Users className="absolute left-4 top-[26px] text-slate-400" size={18} />
                   <input
-                    name="teamName"
-                    value={form.teamName}
-                    onChange={updateField}
-                    className={`${fieldClass('teamName')} pl-11`}
+                    name="clubName"
+                    value={state.clubName}
+                    onChange={handleChange}
+                    className={`${fieldClass} pl-11`}
                     placeholder="Faisalabad United"
                   />
                 </div>
-                {errors.teamName && <span className="mt-1 block text-xs font-normal text-red-500">{errors.teamName}</span>}
               </label>
 
               <label className="text-sm font-bold text-slate-700">
                 Abbreviation
                 <input
                   name="abbreviation"
-                  value={form.abbreviation}
-                  onChange={updateField}
-                  className={`${fieldClass('abbreviation')} uppercase`}
+                  value={state.abbreviation}
+                  onChange={handleChange}
+                  className={`${fieldClass} uppercase`}
                   placeholder="FUFC"
                   maxLength={6}
                 />
               </label>
 
               <label className="text-sm font-bold text-slate-700">
-                Team category <span className="text-red-500">*</span>
+                Club category <span className="text-red-500">*</span>
                 <div className="relative">
                   <select
                     name="category"
-                    value={form.category}
-                    onChange={updateField}
-                    className={`${fieldClass('category')} appearance-none pr-10`}
+                    value={state.category}
+                    onChange={handleChange}
+                    className={`${fieldClass} appearance-none pr-10`}
                   >
                     <option value="">Select category</option>
-                    <option value="men">Men&apos;s team</option>
-                    <option value="women">Women&apos;s team</option>
-                    <option value="youth">Youth team</option>
+                    <option value="men">Men&apos;s club</option>
+                    <option value="women">Women&apos;s club</option>
+                    <option value="youth">Youth club</option>
                     <option value="mixed">Mixed / academy</option>
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-4 top-[26px] text-slate-400" size={18} />
                 </div>
-                {errors.category && <span className="mt-1 block text-xs font-normal text-red-500">{errors.category}</span>}
               </label>
 
               <label className="text-sm font-bold text-slate-700">
                 City <span className="text-red-500">*</span>
                 <input
                   name="city"
-                  value={form.city}
-                  onChange={updateField}
-                  className={fieldClass('city')}
+                  value={state.city}
+                  onChange={handleChange}
+                  className={fieldClass}
                   placeholder="Faisalabad"
                 />
-                {errors.city && <span className="mt-1 block text-xs font-normal text-red-500">{errors.city}</span>}
               </label>
 
               <label className="text-sm font-bold text-slate-700">
                 Founded year
                 <input
                   name="foundedYear"
-                  value={form.foundedYear}
-                  onChange={updateField}
-                  className={fieldClass('foundedYear')}
+                  value={state.foundedYear}
+                  onChange={handleChange}
+                  className={fieldClass}
                   type="number"
                   min="1900"
                   max={new Date().getFullYear()}
@@ -307,13 +339,12 @@ const Register = () => {
                   <UserRound className="absolute left-4 top-[26px] text-slate-400" size={18} />
                   <input
                     name="contactName"
-                    value={form.contactName}
-                    onChange={updateField}
-                    className={`${fieldClass('contactName')} pl-11`}
+                    value={state.contactName}
+                    onChange={handleChange}
+                    className={`${fieldClass} pl-11`}
                     placeholder="Full name"
                   />
                 </div>
-                {errors.contactName && <span className="mt-1 block text-xs font-normal text-red-500">{errors.contactName}</span>}
               </label>
 
               <label className="text-sm font-bold text-slate-700">
@@ -322,14 +353,13 @@ const Register = () => {
                   <Mail className="absolute left-4 top-[26px] text-slate-400" size={18} />
                   <input
                     name="email"
-                    value={form.email}
-                    onChange={updateField}
-                    className={`${fieldClass('email')} pl-11`}
+                    value={state.email}
+                    onChange={handleChange}
+                    className={`${fieldClass} pl-11`}
                     type="email"
                     placeholder="club@example.com"
                   />
                 </div>
-                {errors.email && <span className="mt-1 block text-xs font-normal text-red-500">{errors.email}</span>}
               </label>
 
               <label className="text-sm font-bold text-slate-700">
@@ -338,14 +368,13 @@ const Register = () => {
                   <Phone className="absolute left-4 top-[26px] text-slate-400" size={18} />
                   <input
                     name="phone"
-                    value={form.phone}
-                    onChange={updateField}
-                    className={`${fieldClass('phone')} pl-11`}
+                    value={state.phone}
+                    onChange={handleChange}
+                    className={`${fieldClass} pl-11`}
                     type="tel"
                     placeholder="+92 300 1234567"
                   />
                 </div>
-                {errors.phone && <span className="mt-1 block text-xs font-normal text-red-500">{errors.phone}</span>}
               </label>
 
               <label className="text-sm font-bold text-slate-700">
@@ -354,14 +383,13 @@ const Register = () => {
                   <LockKeyhole className="absolute left-4 top-[26px] text-slate-400" size={18} />
                   <input
                     name="password"
-                    value={form.password}
-                    onChange={updateField}
-                    className={`${fieldClass('password')} pl-11`}
+                    value={state.password}
+                    onChange={handleChange}
+                    className={`${fieldClass} pl-11`}
                     type="password"
                     placeholder="8 characters minimum"
                   />
                 </div>
-                {errors.password && <span className="mt-1 block text-xs font-normal text-red-500">{errors.password}</span>}
               </label>
 
               <label className="text-sm font-bold text-slate-700">
@@ -370,14 +398,13 @@ const Register = () => {
                   <ShieldCheck className="absolute left-4 top-[26px] text-slate-400" size={18} />
                   <input
                     name="confirmPassword"
-                    value={form.confirmPassword}
-                    onChange={updateField}
-                    className={`${fieldClass('confirmPassword')} pl-11`}
+                    value={state.confirmPassword}
+                    onChange={handleChange}
+                    className={`${fieldClass} pl-11`}
                     type="password"
                     placeholder="Repeat password"
                   />
                 </div>
-                {errors.confirmPassword && <span className="mt-1 block text-xs font-normal text-red-500">{errors.confirmPassword}</span>}
               </label>
             </div>
 
@@ -385,25 +412,31 @@ const Register = () => {
               <input
                 name="terms"
                 type="checkbox"
-                checked={form.terms}
-                onChange={updateField}
+                checked={state.terms}
+                onChange={handleChange}
                 className="mt-1 h-4 w-4 rounded border-slate-300 accent-green-600"
               />
               <span>
-                I confirm that I am authorised to register this team and agree to the{' '}
-                <button type="button" className="font-bold text-green-700 hover:text-green-800">
+                I confirm that I am authorised to register this club and agree to the{' '}
+                <span className="font-bold text-green-700">
                   terms and conditions
-                </button>
+                </span>
                 .
               </span>
             </label>
-            {errors.terms && <p className="mt-1 text-xs text-red-500">{errors.terms}</p>}
+
+            {submitError && (
+              <p role="alert" className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+                {submitError}
+              </p>
+            )}
 
             <button
               type="submit"
-              className="mt-6 h-13 w-full rounded-lg bg-green-600 text-sm font-bold text-white shadow-[0_12px_24px_rgba(22,163,74,0.18)] transition hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500/20 sm:h-14"
+              disabled={processing}
+              className="mt-6 h-13 w-full rounded-lg bg-green-600 text-sm font-bold text-white shadow-[0_12px_24px_rgba(22,163,74,0.18)] transition hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:h-14"
             >
-              Submit team registration
+              {processing ? 'Submitting registration...' : 'Submit club registration'}
             </button>
           </form>
         </section>

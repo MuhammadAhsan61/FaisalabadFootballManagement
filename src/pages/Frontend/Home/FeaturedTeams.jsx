@@ -18,7 +18,7 @@ const FeaturedTeams = () => (
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-green-600">
             Our Clubs
           </p>
-          <h2 className="text-2xl font-bold text-[#0B1220] sm:text-4xl">Featured Teams</h2>
+          <h2 className="text-2xl font-bold text-[#0B1220] sm:text-4xl">Featured Clubs</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
             Clubs representing communities across Punjab.
           </p>

@@ -89,7 +89,7 @@ const Navbar = () => {
               to="/auth/register"
               className="bg-green-500 hover:bg-green-600 text-[#0B1220] px-5 py-3 rounded-md text-sm font-bold transition duration-300"
             >
-              Register Your Team
+              Register Your Club
             </Link>
 
           </div>
